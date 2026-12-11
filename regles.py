@@ -40,10 +40,10 @@ delai_entre_paquets = 0.8   # secondes entre deux paquets d'une vague
 # attaque : vie retirée au serveur s'il passe     recompense : crédits s'il est bloqué
 # couleurs possibles : "rouge" "orange" "jaune" "vert" "cyan" "bleu" "violet" "rose" "blanc" "gris"
 
-spam_vie = 20
-spam_vitesse = 100
+spam_vie = 30
+spam_vitesse = 130
 spam_attaque = 1
-spam_recompense = 3
+spam_recompense = 4
 spam_couleur = "jaune"
 
 ver_vie = 45
@@ -130,7 +130,12 @@ def quand_vague_commence(numero):
 #   numero : le numéro de la vague     vie : la vie qui reste au serveur
 #   on renvoie les crédits de bonus (0 = pas de bonus)
 def quand_vague_finie(numero, vie):
-    bonus = 0
+    if vie == vie_serveur:
+        bonus = 30
+    elif vie >= 10:
+        bonus = 15
+    else:
+        bonus = 0
     return bonus
 
 
@@ -173,7 +178,12 @@ def vague(numero):
 #                 ralentissement=..., couleur="...", forme="...")
 #   formes : "bouclier" "viseur" "pot" "sablier" "antenne" "tourelle"
 #   ralentissement est facultatif (0 = ne ralentit pas)
-#
+#creer_defense("sonde", nom="Sonde IDS",)
+creer_defense("sonde", nom="Sonde IDS", prix=70, degats=10, portee=150, cadence=2, couleur="blanc", forme="antenne")
+creer_amelioration("sonde", "A", nom="Tirs renforcés", prix=50, degats=5)
+creer_amelioration("sonde", "B", nom="Portée étendue", prix=45, portee=30) 
+
+
 # Les améliorations de ta défense : deux voies, "A" et "B" ; le joueur en choisit une, sur 2 niveaux
 #   creer_amelioration("identifiant de ta défense", "A", nom="...", prix=..., degats=...)
 #   les nombres sont des BONUS, ajoutés aux réglages de ta défense à chaque niveau :
